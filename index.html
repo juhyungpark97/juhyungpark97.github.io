@@ -247,7 +247,22 @@
     transition: opacity .3s, transform .3s; white-space: nowrap; z-index: 99;
   }
   #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
-</style>
+
+/* Gallery touch behavior */
+.gal-wrap,
+.gal-viewport,
+.gal-track,
+.gal-page {
+    touch-action: pan-y;
+}
+
+.gal-page img {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+\n</style>
 <link rel="preload" as="image" href="photos/main2.webp" fetchpriority="high" />
 </head>
 <body>
