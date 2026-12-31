@@ -262,7 +262,15 @@
     user-select: none;
     -webkit-user-drag: none;
 }
-\n</style>
+
+/* Prevent double-tap zoom on gallery navigation */
+.gal-nav,
+.gal-nav button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+</style>
 <link rel="preload" as="image" href="photos/main2.webp" fetchpriority="high" />
 </head>
 <body>
