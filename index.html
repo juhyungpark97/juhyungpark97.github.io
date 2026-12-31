@@ -781,7 +781,7 @@ $("shareBtn").addEventListener("click", async () => {
   document.getElementById("lbClose").addEventListener("click", close);
   document.getElementById("lbPrev").addEventListener("click", (e) => { e.stopPropagation(); show(cur - 1); });
   document.getElementById("lbNext").addEventListener("click", (e) => { e.stopPropagation(); show(cur + 1); });
-  box.addEventListener("click", (e) => { if (e.target === box || e.target === lbImg) close(); });
+  // 라이트박스는 오른쪽 위 X 버튼으로만 닫기
   document.addEventListener("keydown", (e) => {
     if (!box.classList.contains("open")) return;
     if (e.key === "Escape") close();
