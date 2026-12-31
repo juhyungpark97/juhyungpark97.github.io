@@ -263,11 +263,13 @@
     -webkit-user-drag: none;
 }
 
-/* Prevent double-tap zoom on gallery navigation */
+/* 화살표 주변 더블탭 확대 방지 */
 .gal-nav,
 .gal-nav button {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 </style>
@@ -799,6 +801,35 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); } });
 }, { threshold: 0.1 });
 document.querySelectorAll(".fade").forEach((el) => io.observe(el));
+
+
+/* 갤러리 화살표 더블탭 확대 방지: 두 번째 탭의 기본 동작만 막고 버튼 동작은 유지 */
+(() => {
+  const nav = document.getElementById("galNav");
+  if (!nav) return;
+
+  let lastTapAt = 0;
+
+  nav.addEventListener("touchend", (e) => {
+    const button = e.target.closest("button");
+    if (!button || button.disabled) {
+      lastTapAt = 0;
+      return;
+    }
+
+    const now = Date.now();
+    if (lastTapAt && now - lastTapAt < 400) {
+      e.preventDefault();
+      button.click();
+      lastTapAt = 0;
+    } else {
+      lastTapAt = now;
+    }
+  }, { passive: false });
+
+  nav.addEventListener("dblclick", (e) => e.preventDefault());
+})();
+
 </script>
 </body>
 </html>
