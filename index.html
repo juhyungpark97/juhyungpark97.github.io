@@ -714,7 +714,7 @@ $("shareBtn").addEventListener("click", async () => {
 
 /* 갤러리: 12장씩 페이지 + 라이트박스 */
 (() => {
-  const srcs = Array.from({ length: 11 }, (_, i) => `photos/gallery/p${String(i + 1).padStart(2, "0")}.webp`);
+  const srcs = Array.from({ length: 12 }, (_, i) => `photos/gallery/wp${String(i + 1).padStart(2, "0")}.webp`);
   const PER = 12;
   const pages = Math.ceil(srcs.length / PER);
   const track = document.getElementById("galTrack");
